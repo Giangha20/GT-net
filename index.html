@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GT Social</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <section id="authPage" class="page">
+      <div class="hero">
+        <div>
+          <h1>GT Social</h1>
+          <p>Mạng xã hội mini có đăng ký, đăng nhập, đăng bài, kết bạn, hồ sơ cá nhân</p>
+        </div>
+        <span class="hero-pill">Mobile Friendly</span>
+      </div>
+
+      <div class="auth-grid">
+        <div class="card">
+          <div class="tabs">
+            <button class="tab active" id="tabRegister" type="button">Tạo tài khoản</button>
+            <button class="tab" id="tabLogin" type="button">Đăng nhập</button>
+          </div>
+
+          <form id="registerForm" class="form">
+            <h2>Đăng ký</h2>
+
+            <label for="regName">Họ tên</label>
+            <input type="text" id="regName" placeholder="Nhập họ tên" />
+
+            <label for="regUsername">Tên người dùng</label>
+            <input type="text" id="regUsername" placeholder="vd: nguyenvana" />
+
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" placeholder="Nhập email" />
+
+            <label for="regPassword">Mật khẩu</label>
+            <div class="password-row">
+              <input type="password" id="regPassword" placeholder="Tạo mật khẩu mạnh" />
+              <button type="button" class="small-btn" id="toggleRegPass">Hiện</button>
+            </div>
+
+            <div class="strength-wrap">
+              <div class="strength-bar">
+                <div id="strengthFill"></div>
+              </div>
+              <small id="strengthText">Độ mạnh: Chưa nhập</small>
+            </div>
+
+            <label for="regBio">Tiểu sử</label>
+            <textarea id="regBio" rows="3" placeholder="Viết giới thiệu ngắn"></textarea>
+
+            <button type="submit" class="primary">Tạo tài khoản</button>
+          </form>
+
+          <form id="loginForm" class="form hidden">
+            <h2>Đăng nhập</h2>
+
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="Nhập email" />
+
+            <label for="loginPassword">Mật khẩu</label>
+            <div class="password-row">
+              <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" />
+              <button type="button" class="small-btn" id="toggleLoginPass">Hiện</button>
+            </div>
+
+            <button type="submit" class="primary">Đăng nhập</button>
+          </form>
+
+          <p id="message" class="message"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="socialPage" class="page hidden">
+      <header class="topbar card">
+        <div>
+          <h2>GT Social Feed</h2>
+          <p id="welcomeText">Xin chào</p>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="openPostModalBtn" class="primary" type="button">Đăng bài</button>
+          <button id="openSettingsBtn" class="secondary" type="button">Cài đặt</button>
+          <button id="logoutBtn" class="danger" type="button">Đăng xuất</button>
+        </div>
+      </header>
+
+      <div class="main-grid">
+        <aside class="left-col">
+          <div class="card profile-card">
+            <div class="profile-head">
+              <button class="avatar-btn profile-trigger" id="selfProfileAvatarBtn" type="button">
+                <img id="profileAvatar" class="avatar-image hidden" alt="avatar" />
+                <div id="profileAvatarFallback" class="avatar-fallback">U</div>
+              </button>
+
+              <div class="profile-main-info">
+                <button class="profile-link profile-trigger" id="selfProfileNameBtn" type="button">
+                  <h3 id="profileName">Người dùng</h3>
+                </button>
+                <p id="profileUsername">@username</p>
+              </div>
+            </div>
+
+            <p id="profileBio" class="profile-bio">Chưa có tiểu sử</p>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Bạn bè</h3>
+              <span id="friendsCount" class="count-badge">0</span>
+            </div>
+            <div id="friendsList" class="user-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Gợi ý kết bạn</h3>
+            </div>
+            <div id="peopleList" class="user-list"></div>
+          </div>
+        </aside>
+
+        <main class="feed-col">
+          <div class="card feed-card">
+            <h3>Bảng tin</h3>
+            <div id="posts"></div>
+          </div>
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-overlay" id="closeSettingsOverlay"></div>
+
+    <div class="modal-content settings-modal-content">
+      <div class="modal-header">
+        <h3>Cài đặt tài khoản</h3>
+        <button id="closeSettingsBtn" class="small-btn" type="button">Đóng</button>
+      </div>
+
+      <div class="form modal-form">
+        <h4>Hồ sơ cá nhân</h4>
+
+        <label for="editName">Họ tên</label>
+        <input type="text" id="editName" />
+
+        <label for="editUsername">Tên người dùng</label>
+        <input type="text" id="editUsername" />
+
+        <label for="editBio">Tiểu sử</label>
+        <textarea id="editBio" rows="4"></textarea>
+
+        <label for="editBirthplace">Nơi sinh</label>
+        <input type="text" id="editBirthplace" placeholder="Ví dụ: Hà Nội" />
+
+        <label for="editBirthYear">Năm sinh</label>
+        <input type="number" id="editBirthYear" placeholder="Ví dụ: 2003" />
+
+        <label for="editSchool">Đã học ở đâu</label>
+        <input type="text" id="editSchool" placeholder="Ví dụ: Đại học ABC" />
+
+        <label for="editAvatarFile">Chọn ảnh đại diện từ thiết bị</label>
+        <input type="file" id="editAvatarFile" accept="image/*" />
+
+        <div class="avatar-crop-section hidden" id="avatarCropSection">
+          <div class="avatar-crop-top">
+            <div>
+              <p class="crop-title">Crop avatar trước khi lưu</p>
+              <small>Kéo các thanh để phóng to và canh vị trí ảnh</small>
+            </div>
+            <button id="resetAvatarCropBtn" class="small-btn" type="button">Đặt lại</button>
+          </div>
+
+          <canvas id="avatarCropCanvas" class="avatar-crop-canvas" width="320" height="320"></canvas>
+
+          <div class="crop-controls">
+            <label for="avatarZoomRange">Phóng to</label>
+            <input type="range" id="avatarZoomRange" min="100" max="300" value="100" />
+
+            <label for="avatarOffsetXRange">Dịch ngang</label>
+            <input type="range" id="avatarOffsetXRange" min="-100" max="100" value="0" />
+
+            <label for="avatarOffsetYRange">Dịch dọc</label>
+            <input type="range" id="avatarOffsetYRange" min="-100" max="100" value="0" />
+          </div>
+        </div>
+
+        <div class="avatar-preview-wrap">
+          <p>Xem trước avatar sẽ lưu</p>
+          <img id="avatarPreview" class="avatar-preview hidden" alt="avatar preview" />
+        </div>
+
+        <div class="settings-section">
+          <h4>Bảo mật tài khoản</h4>
+
+          <label class="switch-row">
+            <span>Xác thực 2 lớp</span>
+            <input type="checkbox" id="settingsTwoFactor" />
+          </label>
+
+          <label class="switch-row">
+            <span>Cảnh báo email</span>
+            <input type="checkbox" id="settingsEmailAlert" />
+          </label>
+
+          <label class="switch-row">
+            <span>Ẩn hồ sơ với người lạ</span>
+            <input type="checkbox" id="settingsPrivateProfile" />
+          </label>
+
+          <div class="session-box">
+            <h4>Phiên đăng nhập</h4>
+            <ul id="sessionList">
+              <li>Chrome trên Windows - Hiện tại</li>
+              <li>Điện thoại Android - Đã lưu</li>
+            </ul>
+            <button id="clearSessionsBtn" class="secondary full-btn" type="button">
+              Đăng xuất thiết bị khác
+            </button>
+          </div>
+        </div>
+
+        <button id="saveSettingsBtn" class="primary" type="button">Lưu cài đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST MODAL -->
+  <div id="postModal" class="modal hidden">
+    <div class="modal-overlay" id="closePostOverlay"></div>
+
+    <div class="modal-content post-modal-content">
+      <div class="modal-header">
+        <h3>Đăng bài</h3>
+        <button id="closePostBtn" class="small-btn" type="button">Đóng</button>
+      </div>
+
+      <div class="form modal-form">
+        <label for="postText">Nội dung bài viết</label>
+        <textarea id="postText" rows="4" placeholder="Bạn đang nghĩ gì?"></textarea>
+
+        <div class="media-grid">
+          <div>
+            <label for="mediaFile">Chọn ảnh / video</label>
+            <input type="file" id="mediaFile" accept="image/*,video/*" />
+          </div>
+
+          <div>
+            <label for="mediaUrl">Hoặc dán link</label>
+            <input type="text" id="mediaUrl" placeholder="https://.../image.jpg hoặc video.mp4" />
+          </div>
+
+          <div>
+            <label for="mediaType">Loại media khi dùng link</label>
+            <select id="mediaType">
+              <option value="image">Ảnh</option>
+              <option value="video">Video</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="previewBox" class="preview-box hidden"></div>
+
+        <button id="submitPostBtn" class="primary full-btn" type="button">Đăng bài</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE VIEW MODAL -->
+  <div id="profileViewModal" class="modal hidden">
+    <div class="modal-overlay" id="closeProfileViewOverlay"></div>
+
+    <div class="modal-content profile-view-modal">
+      <div class="modal-header">
+        <h3>Thông tin cá nhân</h3>
+        <button id="closeProfileViewBtn" class="small-btn" type="button">Đóng</button>
+      </div>
+
+      <div class="profile-view-card">
+        <div class="profile-view-top">
+          <img id="viewProfileAvatar" class="profile-view-avatar hidden" alt="avatar" />
+          <div id="viewProfileAvatarFallback" class="profile-view-avatar fallback">U</div>
+
+          <div class="profile-view-info">
+            <h2 id="viewProfileName">Người dùng</h2>
+            <p id="viewProfileUsername">@username</p>
+            <p id="viewProfileBio">Chưa có tiểu sử</p>
+          </div>
+        </div>
+
+        <div class="profile-view-grid">
+          <div class="info-chip">
+            <span>Nơi sinh</span>
+            <strong id="viewProfileBirthplace">Chưa cập nhật</strong>
+          </div>
+          <div class="info-chip">
+            <span>Năm sinh</span>
+            <strong id="viewProfileBirthYear">Chưa cập nhật</strong>
+          </div>
+          <div class="info-chip">
+            <span>Đã học ở đâu</span>
+            <strong id="viewProfileSchool">Chưa cập nhật</strong>
+          </div>
+          <div class="info-chip">
+            <span>Số bạn bè</span>
+            <strong id="viewProfileFriendsCount">0</strong>
+          </div>
+        </div>
+
+        <div class="profile-view-actions">
+          <button id="profileFriendActionBtn" class="primary" type="button">Thêm bạn bè</button>
+          <button id="profileEditSelfBtn" class="secondary hidden" type="button">Chỉnh sửa hồ sơ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js">
+    const firebaseConfig = {
+  apiKey: "AIzaSyBMj9HW1FmD6FIt_VLGhTgaP4CQ6CvhDSI",
+  authDomain: "giang-26864.firebaseapp.com",
+  projectId: "giang-26864",
+  storageBucket: "giang-26864.firebasestorage.app",
+  messagingSenderId: "988049451696",
+  appId: "1:988049451696:web:05074a436d4ea05cd2a975"
+};
+  </script>
+</body>
+</html>
